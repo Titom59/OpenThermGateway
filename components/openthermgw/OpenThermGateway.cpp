@@ -198,14 +198,14 @@ namespace esphome {
 			parseRequest(requestType, requestDataID, requestData);
 			if(m_otBoiler!=NULL)
 			{
-				// Handle overrides (ignored if Home Assistant has not refreshed them for OPENTHERMGW_OVERRIDE_TIMEOUT_MS)
+				// Handle overrides (cleared by the number itself if Home Assistant stays disconnected for OPENTHERMGW_OVERRIDE_TIMEOUT_MS)
 #ifdef OPENTHERMGW_HAS_NUMBER_t_roomset_override
 				if(requestDataID==OpenThermMessageID::TrSet)
-					request=applyOverride(request, requestDataID, this->t_roomset_override_number->active_override(OPENTHERMGW_OVERRIDE_TIMEOUT_MS), "t_roomset_override");
+					request=applyOverride(request, requestDataID, this->t_roomset_override_number->active_override(), "t_roomset_override");
 #endif
 #ifdef OPENTHERMGW_HAS_NUMBER_t_room_override
 				if(requestDataID==OpenThermMessageID::Tr)
-					request=applyOverride(request, requestDataID, this->t_room_override_number->active_override(OPENTHERMGW_OVERRIDE_TIMEOUT_MS), "t_room_override");
+					request=applyOverride(request, requestDataID, this->t_room_override_number->active_override(), "t_room_override");
 #endif
 				unsigned long response = m_otBoiler->sendRequest(request);
 				if (response!=0)

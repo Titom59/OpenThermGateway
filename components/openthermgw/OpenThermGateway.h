@@ -11,8 +11,8 @@
 #include "switch.h"
 #include "number.h"
 
-// Overrides are dropped (thermostat values pass through again) if Home Assistant
-// has not re-sent them within this delay: HA down, Wi-Fi lost, automation stuck.
+// Overrides are cleared (thermostat values pass through again) if Home Assistant
+// stays disconnected from the gateway for longer than this delay: HA down, Wi-Fi lost.
 #ifndef OPENTHERMGW_OVERRIDE_TIMEOUT_MS
 #define OPENTHERMGW_OVERRIDE_TIMEOUT_MS (15UL * 60UL * 1000UL)
 #endif
